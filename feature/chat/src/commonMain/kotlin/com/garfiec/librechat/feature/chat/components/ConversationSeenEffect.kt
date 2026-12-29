@@ -9,9 +9,9 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import kotlinx.coroutines.delay
 import com.garfiec.librechat.feature.chat.util.MessageNode
 import com.garfiec.librechat.feature.chat.viewmodel.ConversationSeenViewModel
+import kotlinx.coroutines.delay
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
@@ -42,8 +42,11 @@ internal fun ConversationSeenEffect(
     var settledFallback by remember(target?.conversationId, target?.lastResponseAt) {
         mutableStateOf(false)
     }
-    LaunchedEffect(target, exactReplyRendered, nearBottom, inForeground, isStreaming, displayMessages.isNotEmpty()) {
-        if (target != null && !exactReplyRendered && displayMessages.isNotEmpty() && nearBottom && inForeground && !isStreaming) {
+    val hasMessages = displayMessages.isNotEmpty()
+    val needsSettleFallback = target != null && !exactReplyRendered && hasMessages
+    val readyToSettle = nearBottom && inForeground && !isStreaming
+    LaunchedEffect(target, exactReplyRendered, nearBottom, inForeground, isStreaming, hasMessages) {
+        if (needsSettleFallback && readyToSettle) {
             delay(UNMATCHED_REPLY_SETTLE_MS)
             settledFallback = true
         }

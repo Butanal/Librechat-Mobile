@@ -101,7 +101,7 @@ import kotlin.time.TimeSource
  * (registered as a plain `viewModelOf`), so a single instance is shared by the phone drawer, the
  * tablet sidebar, and the nav host's active-conversation tracking.
  */
-@Suppress("LongParameterList", "TooManyFunctions") // debt: 15 parameters, 37 functions
+@Suppress("LargeClass", "LongParameterList", "TooManyFunctions") // debt: 15 parameters, 37 functions, over 600 lines
 class DrawerViewModel(
     private val conversationRepository: ConversationRepository,
     private val roleRepository: RoleRepository,

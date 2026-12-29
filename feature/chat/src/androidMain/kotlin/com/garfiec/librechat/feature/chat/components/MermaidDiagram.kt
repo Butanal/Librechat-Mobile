@@ -296,6 +296,7 @@ private const val HEIGHT_TITLE_PREFIX = "height:"
  * referenced path is one the vendoring script actually ships — a wrong relative path here
  * renders a blank box with no error anywhere in Kotlin.
  */
+@Suppress("LongMethod") // debt: 103 lines, single HTML template
 internal fun buildMermaidHtml(escapedCode: String, theme: String, errorPrefix: String): String {
     val prefix = jsStringBody(errorPrefix)
     return """

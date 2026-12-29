@@ -46,7 +46,7 @@ import kotlinx.coroutines.launch
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
-@Suppress("TooManyFunctions") // debt: 35 functions
+@Suppress("LargeClass", "TooManyFunctions") // debt: 35 functions, over 600 lines
 class FilesViewModel(
     private val fileRepository: FileRepository,
     private val configRepository: ConfigRepository,
