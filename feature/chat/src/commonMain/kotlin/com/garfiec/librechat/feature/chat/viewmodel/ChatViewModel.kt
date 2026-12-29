@@ -493,7 +493,12 @@ class ChatViewModel(
         keyRepository = keyRepository,
         clock = clock,
     )
-    private val subagentTraceDelegate = SubagentTraceDelegate(SubagentHandle(stateHandle), json)
+    private val subagentTraceDelegate = SubagentTraceDelegate(
+        handle = SubagentHandle(stateHandle),
+        json = json,
+        flushScope = viewModelScope,
+        flushIntervalMs = 60L,
+    )
     private val attachmentPreviewDelegate =
         AttachmentPreviewDelegate(AttachmentPreviewHandle(stateHandle), fileRepository)
     private val newChatDraftKey = newChatDraftKey(initialChatProjectId)

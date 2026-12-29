@@ -22,6 +22,7 @@ import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.FileOpen
 import androidx.compose.material.icons.outlined.ForkRight
+import androidx.compose.material.icons.outlined.FormatListNumbered
 import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.PhotoLibrary
@@ -188,6 +189,8 @@ fun ChatOverflowMenu(
                             select,
                             dragTarget,
                         )
+                    ChatOverflowItem.OUTLINE ->
+                        OverflowItem("Thread outline", Icons.Outlined.FormatListNumbered, select, dragTarget)
                     ChatOverflowItem.ARCHIVE ->
                         OverflowItem(stringResource(Res.string.action_archive), Icons.Outlined.Archive, select, dragTarget)
                     ChatOverflowItem.DELETE -> DropdownMenuItem(

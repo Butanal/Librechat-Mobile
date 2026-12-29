@@ -109,4 +109,17 @@ class StatusGroupsTest {
         assertTrue(row.toDrawerDisplayData(null, emptyMap(), "https://srv").isUnread)
         assertFalse(row.toDrawerDisplayData(null, emptyMap(), "https://srv", runningIds = setOf("a")).isUnread)
     }
+
+    @Test
+    fun theActiveConversationLeavesFinished() {
+        val groups = listOf(DateGroup.Today to listOf(finished("a"), finished("b")))
+        val result = groups.withRunningFirst(emptySet(), activeConversationId = "a")
+        assertEquals(
+            listOf(
+                DrawerGroupKey.Finished to listOf("b"),
+                today to listOf("a"),
+            ),
+            ids(result),
+        )
+    }
 }

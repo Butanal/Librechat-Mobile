@@ -32,9 +32,9 @@
 - `FileRepository` in `:core:data` wraps `FilesApi` from `:core:network`
 - API endpoints: `GET /api/files` (list), `POST /api/files` (upload, multipart), `DELETE /api/files` (batch delete)
 
-## Spec Notes (not yet implemented)
-- Multi-select mode for bulk deletion
-- File preview on tap (non-image files)
+## Bulk Actions & File Preview
+- Multi-select mode supports bulk deletion via `deleteSelected()`
+- File preview on tap is supported via `FilePreviewDialog` (PDF preview on iOS is still a fallback placeholder)
 
 ### File Type Filtering
 - `FilesScreen` renders an `AdaptiveTabRow` (All, Images, Documents, Audio, Video) in the top bar's

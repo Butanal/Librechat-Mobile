@@ -279,6 +279,7 @@ class ConversationLoadDelegate(
                         revalidateMessages(conversationId)
                     } finally {
                         handle.update { content = content.copy(isRefreshingMessages = false) }
+                        drainPendingRefresh()
                     }
                     revalidated.value = true
                 }
@@ -705,9 +706,14 @@ class ConversationLoadDelegate(
             isEphemeralAgentId(cached.agentId) && cached.assistantId == null
     }
 
+    private var pendingRefresh: ((conversationId: String) -> Unit)? = null
+
     fun refreshMessages(onRefreshed: (conversationId: String) -> Unit = {}) {
         val conversationId = handle.state.conversationId ?: return
-        if (handle.state.isRefreshingMessages) return
+        if (handle.state.isRefreshingMessages) {
+            pendingRefresh = onRefreshed
+            return
+        }
         handle.update { content = content.copy(isRefreshingMessages = true) }
         // SECURITY: do not remove — temp-chat data-at-rest guard. messageRepository.refreshMessages
         // replaces the conversation's Room rows; a temp chat reloads from the server into memory.
@@ -715,6 +721,7 @@ class ConversationLoadDelegate(
             loadConversation(conversationId) {
                 handle.update { content = content.copy(isRefreshingMessages = false) }
                 onRefreshed(conversationId)
+                drainPendingRefresh()
             }
             return
         }
@@ -725,7 +732,14 @@ class ConversationLoadDelegate(
             loadConversation(conversationId)
             handle.update { content = content.copy(isRefreshingMessages = false) }
             onRefreshed(conversationId)
+            drainPendingRefresh()
         }
+    }
+
+    private fun drainPendingRefresh() {
+        val queued = pendingRefresh ?: return
+        pendingRefresh = null
+        refreshMessages(queued)
     }
 }
 

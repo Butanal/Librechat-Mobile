@@ -30,8 +30,9 @@ stateless `DrawerContent(uiState…)` is in `:feature:conversations:ui`); there 
   SHARED_LINKS CREATE (shares the newest branch).
 - Export (`ConversationExporter`, JSON/Markdown) is client-side, file I/O via SAF. The JSON must keep web's top-level shape
   (`conversationId`, `endpoint`, `title`, `options`, flat `messages`) so `POST /api/convos/import` accepts it;
-  `conversation`/`exportedAt`/`version` are app-only extras. `ConversationImporter` +
-  `ConversationRepository.importConversation` exist but no screen calls them yet.
+  `conversation`/`exportedAt`/`version` are app-only extras. `ConversationRepository.importConversations`
+  is wired in `feature/settings` (`ConversationImportViewModel`); the client-side `ConversationImporter`
+  JSON helper is currently used only in tests.
 
 ## Project folder order (Switchboard-only)
 - The drawer's Projects tab lists **every** project in custom order (`listAllProjectsInCustomOrder`), never one

@@ -88,7 +88,12 @@ class ConversationSeenViewModel(
         attempted[target.conversationId] = target.lastResponseAt
         viewModelScope.launch {
             val result = conversationRepository.markSeen(target.conversationId, target.lastResponseAt)
-            if (result is Result.Error) Logger.w(result.exception) { "Failed to mark conversation seen" }
+            if (result is Result.Error) {
+                Logger.w(result.exception) { "Failed to mark conversation seen" }
+                if (attempted[target.conversationId] == target.lastResponseAt) {
+                    attempted.remove(target.conversationId)
+                }
+            }
         }
     }
 

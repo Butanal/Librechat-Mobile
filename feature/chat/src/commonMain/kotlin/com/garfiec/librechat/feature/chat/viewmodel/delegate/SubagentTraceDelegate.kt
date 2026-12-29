@@ -9,6 +9,10 @@ import com.garfiec.librechat.core.model.content.AgentToolCall
 import com.garfiec.librechat.core.model.content.MessageContentPart
 import com.garfiec.librechat.feature.chat.viewmodel.SubagentHandle
 import com.garfiec.librechat.feature.chat.viewmodel.SubagentTrace
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
@@ -30,6 +34,10 @@ import kotlinx.serialization.json.JsonPrimitive
  * - the per-trace [SubagentTrace.parts] list is growth-bounded ([MAX_PARTS]).
  * - [onParentToolCallResolved] marks a trace complete once its parent tool_call
  *   resolves, so we stop accumulating for that key.
+ * - When [flushScope] and a positive [flushIntervalMs] are supplied, pure text
+ *   and thinking deltas are coalesced into [pendingTraces] and flushed at that
+ *   cadence to avoid recomposing the chat chrome on every token. Structural and
+ *   terminal events always flush immediately.
  *
  * On a reloaded message the persisted `AgentToolCall.subagentContent` is
  * authoritative and the UI prefers it over any lingering live buffer — this
@@ -38,6 +46,8 @@ import kotlinx.serialization.json.JsonPrimitive
 class SubagentTraceDelegate(
     private val handle: SubagentHandle,
     private val json: Json,
+    private val flushScope: CoroutineScope? = null,
+    private val flushIntervalMs: Long = 0L,
 ) {
 
     /** Maps a `subagentRunId` to the parent tool_call id once claimed. */
@@ -49,8 +59,15 @@ class SubagentTraceDelegate(
     /** Envelopes that arrived before a parent tool_call could be claimed, keyed by runId. */
     private val pendingByRunId = mutableMapOf<String, MutableList<StreamEvent.SubagentUpdate>>()
 
+    /** Coalesced trace updates waiting for the next throttled flush. */
+    private val pendingTraces = mutableMapOf<String, SubagentTrace>()
+    private var flushJob: Job? = null
+
     /** Resets all correlation state. Call on new run/message and conversation switch. */
     fun reset() {
+        flushJob?.cancel()
+        flushJob = null
+        pendingTraces.clear()
         runToToolCallId.clear()
         claimedToolCallIds.clear()
         pendingByRunId.clear()
@@ -59,11 +76,10 @@ class SubagentTraceDelegate(
 
     /** Marks the trace for a resolved parent tool_call complete (stops accumulation). */
     fun onParentToolCallResolved(toolCallId: String) {
-        val existing = handle.state.subagentProgress[toolCallId] ?: return
+        val existing = pendingTraces[toolCallId] ?: handle.state.subagentProgress[toolCallId] ?: return
         if (existing.isComplete) return
-        handle.update {
-            subagents = subagents.copy(subagentProgress = subagents.subagentProgress + (toolCallId to existing.copy(isComplete = true)))
-        }
+        pendingTraces[toolCallId] = existing.copy(isComplete = true)
+        flushPending()
     }
 
     fun onUpdate(event: StreamEvent.SubagentUpdate) {
@@ -109,7 +125,7 @@ class SubagentTraceDelegate(
     }
 
     private fun applyToTrace(toolCallId: String, event: StreamEvent.SubagentUpdate) {
-        val current = handle.state.subagentProgress[toolCallId] ?: SubagentTrace(
+        val current = pendingTraces[toolCallId] ?: handle.state.subagentProgress[toolCallId] ?: SubagentTrace(
             parentToolCallId = toolCallId,
             subagentRunId = event.subagentRunId,
         )
@@ -117,22 +133,42 @@ class SubagentTraceDelegate(
 
         val isTerminal = SubagentPhase.isTerminal(event.phase)
         val nextParts = event.inner?.let { foldInner(current.parts, it) } ?: current.parts
+        val updated = current.copy(
+            subagentRunId = current.subagentRunId ?: event.subagentRunId,
+            subagentType = event.subagentType ?: current.subagentType,
+            subagentAgentId = event.subagentAgentId ?: current.subagentAgentId,
+            label = event.label ?: current.label,
+            phase = event.phase,
+            parts = nextParts,
+            isComplete = isTerminal,
+            droppedUpdates = current.droppedUpdates + (event.activityDroppedCount ?: 0),
+        )
+        pendingTraces[toolCallId] = updated
 
+        val isTextDelta = !isTerminal &&
+            event.phase == current.phase &&
+            (event.inner is StreamEvent.ContentDelta || event.inner is StreamEvent.ThinkingDelta)
+        val scope = flushScope
+        if (isTextDelta && scope != null && flushIntervalMs > 0L) {
+            if (flushJob == null) {
+                flushJob = scope.launch {
+                    delay(flushIntervalMs)
+                    flushPending()
+                }
+            }
+        } else {
+            flushPending()
+        }
+    }
+
+    private fun flushPending() {
+        flushJob?.cancel()
+        flushJob = null
+        if (pendingTraces.isEmpty()) return
+        val batch = pendingTraces.toMap()
+        pendingTraces.clear()
         handle.update {
-            subagents = subagents.copy(
-                subagentProgress = subagents.subagentProgress + (
-                    toolCallId to current.copy(
-                        subagentRunId = current.subagentRunId ?: event.subagentRunId,
-                        subagentType = event.subagentType ?: current.subagentType,
-                        subagentAgentId = event.subagentAgentId ?: current.subagentAgentId,
-                        label = event.label ?: current.label,
-                        phase = event.phase,
-                        parts = nextParts,
-                        isComplete = isTerminal,
-                        droppedUpdates = current.droppedUpdates + (event.activityDroppedCount ?: 0),
-                    )
-                    ),
-            )
+            subagents = subagents.copy(subagentProgress = subagents.subagentProgress + batch)
         }
     }
 

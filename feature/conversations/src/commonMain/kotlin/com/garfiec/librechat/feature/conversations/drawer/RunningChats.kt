@@ -78,11 +78,12 @@ private val NewestFirst: Comparator<Conversation> =
 internal fun List<Pair<DateGroup, List<Conversation>>>.withRunningFirst(
     activeJobIds: Set<String>,
     unlisted: List<Conversation> = emptyList(),
+    activeConversationId: String? = null,
 ): List<Pair<DrawerGroupKey, List<Conversation>>> = groupWithRunning(
     groups = this,
     activeJobIds = activeJobIds,
     idOf = { it.conversationId },
-    isFinished = { it.isFinishedUnseen },
+    isFinished = { it.isFinishedUnseen && it.conversationId != activeConversationId },
     unlisted = unlisted.filterNot { it.isArchived || it.isTemporary == true },
     newestFirst = NewestFirst,
 )

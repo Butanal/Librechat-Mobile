@@ -157,6 +157,8 @@ fun ChatFloatingTopBarContent(
     var showCompactConfirm by remember { mutableStateOf(false) }
     var showTraceViewer by remember { mutableStateOf(false) }
     var showHandoff by remember { mutableStateOf(false) }
+    var showOutline by remember { mutableStateOf(false) }
+    val threadScroll = LocalThreadScroll.current
     // Exactly one of the bar chip and the ⋮ item exists at a time; the rail keeps it in ⋮.
     val showPullRequestChip = !railMode && widePane && uiState.pullRequest.pullRequest != null
     val conversationId = uiState.conversationId
@@ -211,12 +213,14 @@ fun ChatFloatingTopBarContent(
             uiState.selectedModel != null && !eventStarted,
         sideChatAvailable = uiState.sideChatTipMessageId != null,
         canAddAgentToHomeScreen = addAgentToHomeScreen != null && selectedAgentTarget != null,
+        hasOutline = uiState.displayMessages.count { it.message.isCreatedByUser } >= 2,
     )
     val overflowSections = remember(overflowGates) { chatOverflowSections(overflowGates) }
     val onOverflowItem: (ChatOverflowItem) -> Unit = { item ->
         when (item) {
             ChatOverflowItem.OPEN_APPS -> onOpenApps()
             ChatOverflowItem.SEARCH -> actions.openSearch()
+            ChatOverflowItem.OUTLINE -> showOutline = true
             ChatOverflowItem.SIDE_CHAT -> actions.openSideChat()
             ChatOverflowItem.SHOW_ALL_MEDIA -> onShowAllMedia?.invoke()
             ChatOverflowItem.LOAD_PRESET -> onLoadPreset()
@@ -384,6 +388,13 @@ fun ChatFloatingTopBarContent(
             uiState.agents.handoffAgentOptions(uiState.serverUrl)
         }
         sessionHandoffSheet(conversationId, selection, targets) { showHandoff = false }
+    }
+    if (showOutline) {
+        ThreadOutlineSheet(
+            displayMessages = uiState.displayMessages,
+            onSelectTurn = { entry -> threadScroll?.jumpToItem(entry.messageIndex) },
+            onDismiss = { showOutline = false },
+        )
     }
 }
 

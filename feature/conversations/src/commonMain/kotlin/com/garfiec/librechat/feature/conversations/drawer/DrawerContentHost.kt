@@ -186,6 +186,7 @@ fun DrawerContent(
         onExportFormat = { data, format -> viewModel.exportConversation(data.conversationId, data.title, format) },
         onMarkRead = viewModel::markRead,
         onMarkUnread = viewModel::markUnread,
+        onMarkAllFinishedRead = viewModel::markAllFinishedRead,
         onFiltersChange = viewModel::setFilters,
         modifier = modifier,
         isOpen = isOpen,

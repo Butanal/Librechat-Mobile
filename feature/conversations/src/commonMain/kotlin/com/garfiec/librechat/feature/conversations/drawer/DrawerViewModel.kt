@@ -322,14 +322,18 @@ class DrawerViewModel(
      * [DrawerUiState] from rows that were already mapped.
      */
     private val displayConversations: Flow<DrawerDisplaySnapshot> = combine(
-        combine(conversationListStateHolder.groupedConversations, activeJobIds, unlistedRunning) { grouped, running, unlisted ->
-            grouped.withRunningFirst(running, unlisted) to running
+        combine(
+            conversationListStateHolder.groupedConversations,
+            activeJobIds,
+            unlistedRunning,
+            conversationListStateHolder.activeConversationId,
+        ) { grouped, running, unlisted, activeId ->
+            Triple(grouped.withRunningFirst(running, unlisted, activeConversationId = activeId), running, activeId)
         },
         favoriteConversations,
         pinnedConversations,
-        conversationListStateHolder.activeConversationId,
         drawerModelConfig,
-    ) { (grouped, running), favConvos, pinnedConvos, activeId, modelConfig ->
+    ) { (grouped, running, activeId), favConvos, pinnedConvos, modelConfig ->
         val listed = grouped.flatMap { it.second } + favConvos + pinnedConvos
         agentNames.request(listed)
         eventSources.request(listed)
@@ -667,6 +671,31 @@ class DrawerViewModel(
             val result = conversationRepository.markSeen(conversationId, stamp)
             if (result is Result.Error) {
                 Logger.w(result.exception) { "Failed to mark conversation read" }
+                _events.emit(ConversationListEvent.ShowErrorRes(Res.string.mark_read_failed))
+            }
+        }
+    }
+
+    /** Marks every conversation currently in the Finished section as seen. */
+    fun markAllFinishedRead() {
+        if (!drawerUiState.value.readStateEnabled) return
+        val finishedIds = drawerUiState.value.groupedConversations
+            .firstOrNull { it.first == DrawerGroupKey.Finished }
+            ?.second
+            ?.map { it.conversationId }
+            .orEmpty()
+        if (finishedIds.isEmpty()) return
+        viewModelScope.launch {
+            var anyFailed = false
+            for (id in finishedIds) {
+                val stamp = findConversation(id)?.lastResponseAt ?: continue
+                val result = conversationRepository.markSeen(id, stamp)
+                if (result is Result.Error) {
+                    Logger.w(result.exception) { "Failed to mark finished conversation $id read" }
+                    anyFailed = true
+                }
+            }
+            if (anyFailed) {
                 _events.emit(ConversationListEvent.ShowErrorRes(Res.string.mark_read_failed))
             }
         }

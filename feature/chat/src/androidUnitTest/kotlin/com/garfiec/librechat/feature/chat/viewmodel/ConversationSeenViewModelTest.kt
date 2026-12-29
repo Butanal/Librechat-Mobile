@@ -129,4 +129,24 @@ class ConversationSeenViewModelTest {
         )
         assertThat(manual.seenTarget()).isEqualTo(SeenTarget("c1", reply, null))
     }
+
+    @Test
+    fun `a failed markSeen clears the attempted stamp so the next check retries`() = runTest(dispatcher) {
+        coEvery { repository.markSeen("c1", reply) } returnsMany listOf(
+            Result.Error(IllegalStateException("offline")),
+            Result.Success(true),
+        )
+        val vm = newViewModel()
+        backgroundScope.launch { vm.target.collect {} }
+        vm.bind("c1")
+        advanceUntilIdle()
+        val target = vm.target.value
+
+        vm.maybeMarkSeen(target, replyRendered = true, nearBottom = true, inForeground = true, isStreaming = false)
+        advanceUntilIdle()
+        vm.maybeMarkSeen(target, replyRendered = true, nearBottom = true, inForeground = true, isStreaming = false)
+        advanceUntilIdle()
+
+        coVerify(exactly = 2) { repository.markSeen("c1", reply) }
+    }
 }

@@ -306,6 +306,7 @@ private fun overflowMenuItem(item: ChatOverflowItem, uiState: ChatUiState, openA
             stringResource(CoreRes.string.agent_add_to_home_screen),
             BarIcons.Apps,
         )
+        ChatOverflowItem.OUTLINE -> entry("Thread outline", BarIcons.Apps)
         ChatOverflowItem.ARCHIVE -> entry(stringResource(Res.string.action_archive), BarIcons.Archive)
         ChatOverflowItem.DELETE -> entry(stringResource(Res.string.delete), BarIcons.Delete, destructive = true)
     }

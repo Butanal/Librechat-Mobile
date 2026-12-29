@@ -6,10 +6,13 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,25 +27,35 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.DropdownMenuItem
+import com.garfiec.librechat.core.ui.components.AdaptiveDropdownMenu
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.garfiec.librechat.core.model.Agent
 import com.garfiec.librechat.core.model.media.resolveAvatarUrl
+import com.garfiec.librechat.core.ui.components.AgentPinTarget
 import com.garfiec.librechat.core.ui.components.InitialTile
+import com.garfiec.librechat.core.ui.components.LocalAddAgentToHomeScreen
 import com.garfiec.librechat.core.ui.components.scrollFadingEdges
 import com.garfiec.librechat.core.ui.glass.GlassControlColors
+import com.garfiec.librechat.core.ui.resources.agent_add_to_home_screen
 import com.garfiec.librechat.core.ui.resources.agent_all_chip
 import com.garfiec.librechat.core.ui.theme.isLiquidGlass
 import org.jetbrains.compose.resources.stringResource
@@ -104,6 +117,7 @@ internal fun LandingQuickAgentRail(
                     onClick = {
                         if (selected) onDeselectAgent() else onSelectAgent(agent.id)
                     },
+                    onBrowseAgents = onBrowseAgents,
                 )
             }
             if (onBrowseAgents != null) {
@@ -113,12 +127,14 @@ internal fun LandingQuickAgentRail(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun QuickAgentChip(
     agent: QuickAgentChipData,
     selected: Boolean,
     glass: Boolean,
     onClick: () -> Unit,
+    onBrowseAgents: (() -> Unit)? = null,
 ) {
     val containerColor = when {
         selected && glass -> GlassControlColors.tint
@@ -136,36 +152,85 @@ private fun QuickAgentChip(
     } else {
         null
     }
+    val addAgentToHomeScreen = LocalAddAgentToHomeScreen.current
+    val haptics = LocalHapticFeedback.current
+    var showMenu by remember { mutableStateOf(false) }
 
-    Surface(
-        onClick = onClick,
-        shape = CircleShape,
-        color = containerColor,
-        contentColor = contentColor,
-        border = border,
-        modifier = Modifier
-            .height(RailChipHeight)
-            .widthIn(max = RailChipMaxWidth),
-    ) {
-        Row(
-            modifier = Modifier.padding(start = 6.dp, end = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
+    Box {
+        Surface(
+            shape = CircleShape,
+            color = containerColor,
+            contentColor = contentColor,
+            border = border,
+            modifier = Modifier
+                .height(RailChipHeight)
+                .widthIn(max = RailChipMaxWidth)
+                .clip(CircleShape)
+                .combinedClickable(
+                    role = Role.Button,
+                    onClick = onClick,
+                    onLongClick = {
+                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                        showMenu = true
+                    },
+                ),
         ) {
-            InitialTile(
-                seed = agent.id,
-                label = agent.name,
-                imageUrl = agent.avatarUrl,
-                size = 22.dp,
-                modifier = Modifier.clip(CircleShape),
+            Row(
+                modifier = Modifier.padding(start = 6.dp, end = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                InitialTile(
+                    seed = agent.id,
+                    label = agent.name,
+                    imageUrl = agent.avatarUrl,
+                    size = 22.dp,
+                    modifier = Modifier.clip(CircleShape),
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    text = agent.name,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        AdaptiveDropdownMenu(
+            expanded = showMenu,
+            onDismissRequest = { showMenu = false },
+        ) {
+            DropdownMenuItem(
+                text = { Text(agent.name, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold) },
+                onClick = {
+                    showMenu = false
+                    onClick()
+                },
             )
-            Spacer(Modifier.width(6.dp))
-            Text(
-                text = agent.name,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            if (addAgentToHomeScreen != null) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(CoreRes.string.agent_add_to_home_screen)) },
+                    onClick = {
+                        showMenu = false
+                        addAgentToHomeScreen(
+                            AgentPinTarget(
+                                agentId = agent.id,
+                                name = agent.name,
+                                avatarUrl = agent.avatarUrl,
+                            ),
+                        )
+                    },
+                )
+            }
+            if (onBrowseAgents != null) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(CoreRes.string.agent_all_chip)) },
+                    onClick = {
+                        showMenu = false
+                        onBrowseAgents()
+                    },
+                )
+            }
         }
     }
 }

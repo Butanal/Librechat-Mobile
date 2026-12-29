@@ -190,6 +190,7 @@ import com.garfiec.librechat.feature.conversations.resources.cd_search
 import com.garfiec.librechat.feature.conversations.resources.cd_unread_reply
 import com.garfiec.librechat.feature.conversations.resources.drawer_filter_messages_note
 import com.garfiec.librechat.feature.conversations.resources.drawer_finished_chats
+import com.garfiec.librechat.feature.conversations.resources.mark_as_read
 import com.garfiec.librechat.feature.conversations.resources.drawer_folder_load_failed
 import com.garfiec.librechat.feature.conversations.resources.drawer_projects_load_failed
 import com.garfiec.librechat.feature.conversations.resources.drawer_running_chats
@@ -318,6 +319,7 @@ fun DrawerContent(
     /** The menu's "Mark as read" / "Mark as unread" (v0.8.9-rc1). */
     onMarkRead: (String) -> Unit = {},
     onMarkUnread: (String) -> Unit = {},
+    onMarkAllFinishedRead: () -> Unit = {},
     /** The filter sheet's Apply, a chip's x, or Clear filters: the filters to apply now. */
     onFiltersChange: (DrawerFilters) -> Unit = {},
     /** Collapsible Starred Agents section above pinned chats; empty hides it (0dp). */
@@ -927,6 +929,21 @@ fun DrawerContent(
                                         text = displayItems.size.toString(),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.outline,
+                                    )
+                                }
+                                if (group == DrawerGroupKey.Finished && uiState.readStateEnabled) {
+                                    Spacer(modifier = Modifier.weight(1f))
+                                    Text(
+                                        text = stringResource(Res.string.mark_as_read),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .clickable(
+                                                role = Role.Button,
+                                                onClick = onMarkAllFinishedRead,
+                                            )
+                                            .padding(horizontal = 6.dp, vertical = 2.dp),
                                     )
                                 }
                             }

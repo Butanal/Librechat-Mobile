@@ -87,6 +87,15 @@ class ThreadScrollHandle internal constructor(private val scope: CoroutineScope)
         }
     }
 
+    fun jumpToItem(index: Int) {
+        val list = bound?.first as? LazyListState ?: return
+        cancel()
+        scope.launch {
+            val total = list.layoutInfo.totalItemsCount
+            if (total > 0) list.animateScrollToItem(index.coerceIn(0, total - 1))
+        }
+    }
+
     private fun open(): Channel<ThreadDragEvent>? {
         val (state, fling) = bound ?: return null
         val events = Channel<ThreadDragEvent>(Channel.UNLIMITED)

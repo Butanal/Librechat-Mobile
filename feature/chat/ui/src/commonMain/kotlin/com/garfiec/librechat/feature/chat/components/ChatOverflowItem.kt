@@ -9,6 +9,9 @@ enum class ChatOverflowItem {
     OPEN_APPS,
     SEARCH,
 
+    /** "Thread outline": scannable list of prompts in this chat for one-tap jumping. */
+    OUTLINE,
+
     /** "Side chat": a question about this chat, answered apart from it. The same sheet as the thread's pull. */
     SIDE_CHAT,
     SHOW_ALL_MEDIA,
@@ -82,6 +85,8 @@ data class ChatOverflowGates(
     val sideChatAvailable: Boolean = false,
     /** An agent is active and the host platform can pin agent shortcuts to the home screen. */
     val canAddAgentToHomeScreen: Boolean = false,
+    /** The active thread has enough user prompts to make a jump-to-turn outline useful. */
+    val hasOutline: Boolean = false,
 )
 
 fun chatOverflowSections(gates: ChatOverflowGates): List<List<ChatOverflowItem>> = with(gates) {
@@ -115,6 +120,7 @@ private fun ChatOverflowGates.toolItems(): List<ChatOverflowItem> = buildList {
     // At the top: the way back to Apps whose cards may have scrolled far away.
     if (openApps > 0) add(ChatOverflowItem.OPEN_APPS)
     if (conversationId != null && !findInRail) add(ChatOverflowItem.SEARCH)
+    if (hasOutline) add(ChatOverflowItem.OUTLINE)
     if (sideChatAvailable) add(ChatOverflowItem.SIDE_CHAT)
     if (hasShowAllMedia) add(ChatOverflowItem.SHOW_ALL_MEDIA)
     // Hidden when the server disables `interface.presets` (or `interface.modelSelect`), matching

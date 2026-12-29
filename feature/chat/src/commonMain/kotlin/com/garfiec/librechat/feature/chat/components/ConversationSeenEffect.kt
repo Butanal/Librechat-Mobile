@@ -3,10 +3,13 @@ package com.garfiec.librechat.feature.chat.components
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.delay
 import com.garfiec.librechat.feature.chat.util.MessageNode
 import com.garfiec.librechat.feature.chat.viewmodel.ConversationSeenViewModel
 import org.koin.compose.viewmodel.koinViewModel
@@ -30,13 +33,25 @@ internal fun ConversationSeenEffect(
     val lifecycleState by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
     val inForeground = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
     LaunchedEffect(viewModel, inForeground) { if (inForeground) viewModel.onForeground() }
-    val replyRendered = remember(target, displayMessages) {
+    val exactReplyRendered = remember(target, displayMessages) {
         val current = target ?: return@remember false
         val messageId = current.messageId
         displayMessages.isNotEmpty() &&
             (messageId == null || displayMessages.any { it.message.messageId == messageId })
     }
+    var settledFallback by remember(target?.conversationId, target?.lastResponseAt) {
+        mutableStateOf(false)
+    }
+    LaunchedEffect(target, exactReplyRendered, nearBottom, inForeground, isStreaming, displayMessages.isNotEmpty()) {
+        if (target != null && !exactReplyRendered && displayMessages.isNotEmpty() && nearBottom && inForeground && !isStreaming) {
+            delay(UNMATCHED_REPLY_SETTLE_MS)
+            settledFallback = true
+        }
+    }
+    val replyRendered = exactReplyRendered || settledFallback
     LaunchedEffect(viewModel, target, replyRendered, nearBottom, inForeground, isStreaming) {
         viewModel.maybeMarkSeen(target, replyRendered, nearBottom, inForeground, isStreaming)
     }
 }
+
+private const val UNMATCHED_REPLY_SETTLE_MS = 600L
