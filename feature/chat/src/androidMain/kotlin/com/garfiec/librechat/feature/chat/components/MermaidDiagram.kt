@@ -215,6 +215,7 @@ private fun MermaidWebView(
             .replace("\"", "\\\"")
             .replace("<", "\\u003c")
             .replace("\n", "\\n")
+            .replace("\r", "\\r")
     }
     val theme = diagram.mermaidTheme
 
@@ -302,7 +303,7 @@ internal fun buildMermaidHtml(escapedCode: String, theme: String, errorPrefix: S
         <html>
         <head>
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'unsafe-inline'; img-src data:;">
+            <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'unsafe-inline'; img-src data:; form-action 'none';">
             <style>
                 html, body { max-width: 100%; }
                 body {
@@ -372,20 +373,26 @@ internal fun buildMermaidHtml(escapedCode: String, theme: String, errorPrefix: S
                 function reportHeight() {
                     document.title = '$HEIGHT_TITLE_PREFIX' + Math.ceil(document.body.scrollHeight);
                 }
+                function showError(msg) {
+                    var container = document.getElementById('diagram');
+                    container.textContent = '';
+                    var errEl = document.createElement('div');
+                    errEl.className = 'error';
+                    errEl.textContent = '$prefix ' + msg;
+                    container.appendChild(errEl);
+                }
                 try {
                     var code = "$escapedCode";
                     mermaid.render('rendered', code).then(function(result) {
                         document.getElementById('diagram').innerHTML = result.svg;
                     }).catch(function(err) {
-                        document.getElementById('diagram').innerHTML =
-                            '<div class="error">$prefix ' + err.message + '</div>';
+                        showError(err.message);
                     }).then(function() {
                         reportHeight();
                         window.addEventListener('resize', reportHeight);
                     });
                 } catch(e) {
-                    document.getElementById('diagram').innerHTML =
-                        '<div class="error">$prefix ' + e.message + '</div>';
+                    showError(e.message);
                 }
             </script>
         </body>
@@ -395,4 +402,8 @@ internal fun buildMermaidHtml(escapedCode: String, theme: String, errorPrefix: S
 
 /** [prefix] as the body of a single-quoted JavaScript string inside an inline script. */
 private fun jsStringBody(prefix: String): String =
-    prefix.replace("\\", "\\\\").replace("'", "\\'").replace("<", "\\u003c")
+    prefix.replace("\\", "\\\\")
+        .replace("'", "\\'")
+        .replace("<", "\\u003c")
+        .replace("\n", "\\n")
+        .replace("\r", "\\r")
