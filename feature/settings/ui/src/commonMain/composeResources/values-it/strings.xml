@@ -1144,4 +1144,6 @@
     <string name="code_environment_use_pairing_code">Usa invece un codice di abbinamento</string>
     <string name="code_setup_only_plane">Questo computer verrà aggiunto sotto %1$s.</string>
     <string name="server_certificates_with_client_cert">%1$s · Certificato client</string>
+    <string name="show_drawer_agents">Mostra agenti preferiti nella barra laterale</string>
+    <string name="show_drawer_agents_desc">Elenca i tuoi agenti preferiti sopra le chat fissate nella barra laterale</string>
 </resources>

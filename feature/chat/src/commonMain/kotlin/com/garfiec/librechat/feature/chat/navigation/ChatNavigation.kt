@@ -174,6 +174,8 @@ fun EntryProviderScope<NavKey>.chatEntries(
     onOpenWhatsNew: () -> Unit = {},
     /** Opens the schedule editor (owned by schedules) preset to post into a chat; null hides the item. */
     onScheduleInChat: ((conversationId: String) -> Unit)? = null,
+    /** Opens the Agents marketplace from the landing quick-agent rail; null hides the "+ All" chip. */
+    onBrowseAgents: (() -> Unit)? = null,
 ) {
     entry<NewChat> { key ->
         val projectName = key.chatProjectId?.let { projectId ->
@@ -204,6 +206,7 @@ fun EntryProviderScope<NavKey>.chatEntries(
             onAttachFromServer = onAttachFromServer,
             onOpenWhatsNew = onOpenWhatsNew,
             onOpenMemories = onOpenMemories,
+            onBrowseAgents = onBrowseAgents,
         )
     }
     entry<Chat> { key ->

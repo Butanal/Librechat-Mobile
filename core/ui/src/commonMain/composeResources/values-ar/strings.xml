@@ -698,4 +698,19 @@
     <string name="client_cert_error_keychain">تعذرت قراءة هذه الشهادة من هذا الجهاز.</string>
     <string name="client_cert_error_none_chosen">لم يتم اختيار أي شهادة. إذا لم تكن هناك شهادة مثبتة، فأضف واحدة من إعدادات Android أو استورد ملفًا.</string>
     <string name="client_cert_need_https_url">أدخل عنوان خادم https:// أولاً.</string>
+    <string name="agent_add_to_home_screen">إضافة إلى الشاشة الرئيسية</string>
+    <string name="agent_home_screen_dialog_title">إضافة الوكيل إلى الشاشة الرئيسية</string>
+    <string name="agent_home_screen_name_label">اسم الاختصار</string>
+    <string name="agent_home_screen_icon_label">الأيقونة</string>
+    <string name="agent_home_screen_icon_default">أيقونة الوكيل</string>
+    <string name="agent_home_screen_icon_custom">رمز تعبيري مخصص</string>
+    <string name="agent_home_screen_emoji_label">رمز تعبيري</string>
+    <string name="agent_home_screen_confirm">إضافة</string>
+    <string name="agent_set_default">تعيين كوكيل افتراضي</string>
+    <string name="agent_clear_default">إزالة الوكيل الافتراضي</string>
+    <string name="agent_view_details">عرض التفاصيل</string>
+    <string name="agent_start_new_chat">بدء محادثة جديدة</string>
+    <string name="agent_browse_all">تصفح</string>
+    <string name="agent_all_chip">الكل</string>
+    <string name="agents_section_header">الوكلاء</string>
 </resources>

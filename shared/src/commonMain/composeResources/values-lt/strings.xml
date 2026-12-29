@@ -22,4 +22,5 @@
     <string name="shared_link_switch_confirm">Perjungti</string>
     <string name="shared_link_open_in_browser">Atidaryti naršyklėje</string>
     <string name="shared_link_switch_artifact">Šis bendrinamas artefaktas yra serveryje %1$s, prie kurio prisijungėte kaip %2$s. Perjunkite paskyrą, kad atidarytumėte artefaktą čia.</string>
+    <string name="shortcut_switch_message">Ši nuoroda priklauso %1$s (%2$s). Perjungti į tą paskyrą ir atidaryti?</string>
 </resources>

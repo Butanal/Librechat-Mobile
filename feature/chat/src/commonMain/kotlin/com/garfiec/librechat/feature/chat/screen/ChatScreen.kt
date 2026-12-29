@@ -82,6 +82,8 @@ fun ChatScreen(
     onOpenMemories: (() -> Unit)? = null,
     /** Opens the schedule editor preset to post into this chat. Null hides "Schedule in this chat". */
     onScheduleInChat: ((conversationId: String) -> Unit)? = null,
+    /** Opens the Agents marketplace from the landing quick-agent rail; null hides "+ All". */
+    onBrowseAgents: (() -> Unit)? = null,
 ) {
     val viewModel: ChatViewModel =
         koinViewModel {
@@ -281,6 +283,7 @@ fun ChatScreen(
             onAttachFromServer = onAttachFromServer,
             onOpenWhatsNew = onOpenWhatsNew,
             onOpenMemories = onOpenMemories,
+            onBrowseAgents = onBrowseAgents,
         )
     }
 }
@@ -309,6 +312,7 @@ fun NewChatScreen(
     onAttachFromServer: () -> Unit = {},
     onOpenWhatsNew: () -> Unit = {},
     onOpenMemories: (() -> Unit)? = null,
+    onBrowseAgents: (() -> Unit)? = null,
 ) {
     ChatScreen(
         modifier = modifier,
@@ -326,5 +330,6 @@ fun NewChatScreen(
         onAttachFromServer = onAttachFromServer,
         onOpenWhatsNew = onOpenWhatsNew,
         onOpenMemories = onOpenMemories,
+        onBrowseAgents = onBrowseAgents,
     )
 }

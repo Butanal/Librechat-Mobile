@@ -1110,4 +1110,6 @@
     <string name="code_environment_use_pairing_code">ใช้รหัสจับคู่แทน</string>
     <string name="code_setup_only_plane">คอมพิวเตอร์เครื่องนี้จะถูกเพิ่มไปที่ %1$s</string>
     <string name="server_certificates_with_client_cert">%1$s · ใบรับรองไคลเอนต์</string>
+    <string name="show_drawer_agents">แสดงเอเจนต์ที่ติดดาวในแถบด้านข้าง</string>
+    <string name="show_drawer_agents_desc">แสดงเอเจนต์ที่ติดดาวเหนือแชทที่ปักหมุดในแถบด้านข้าง</string>
 </resources>

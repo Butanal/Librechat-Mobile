@@ -1144,4 +1144,6 @@
     <string name="code_environment_use_pairing_code">Vietoj to naudoti susiejimo kodą</string>
     <string name="code_setup_only_plane">Šis kompiuteris bus pridėtas prie: %1$s.</string>
     <string name="server_certificates_with_client_cert">%1$s · Kliento sertifikatas</string>
+    <string name="show_drawer_agents">Rodyti pažymėtus agentus šoninėje juostoje</string>
+    <string name="show_drawer_agents_desc">Rodo pažymėtus agentus virš prisegtų pokalbių šoninėje juostoje</string>
 </resources>

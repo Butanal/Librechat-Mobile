@@ -1110,4 +1110,6 @@
     <string name="code_environment_use_pairing_code">Dùng mã ghép nối</string>
     <string name="code_setup_only_plane">Máy tính này sẽ được thêm vào %1$s.</string>
     <string name="server_certificates_with_client_cert">%1$s · Chứng chỉ máy khách</string>
+    <string name="show_drawer_agents">Hiển thị tác nhân đã gắn sao ở thanh bên</string>
+    <string name="show_drawer_agents_desc">Liệt kê các tác nhân đã gắn sao phía trên các cuộc trò chuyện đã ghim ở thanh bên</string>
 </resources>

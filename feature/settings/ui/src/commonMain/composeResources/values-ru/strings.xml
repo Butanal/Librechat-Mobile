@@ -1244,4 +1244,6 @@
     <string name="code_environment_use_pairing_code">Использовать код сопряжения</string>
     <string name="code_setup_only_plane">Этот компьютер будет добавлен в %1$s.</string>
     <string name="server_certificates_with_client_cert">%1$s · Клиентский сертификат</string>
+    <string name="show_drawer_agents">Показывать избранных агентов на боковой панели</string>
+    <string name="show_drawer_agents_desc">Отображает избранных агентов над закреплёнными чатами на боковой панели</string>
 </resources>

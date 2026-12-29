@@ -1193,4 +1193,6 @@
     <string name="code_environment_use_pairing_code">代わりにペアリングコードを使う</string>
     <string name="code_setup_only_plane">このコンピューターは %1$s に追加されます。</string>
     <string name="server_certificates_with_client_cert">%1$s · クライアント証明書</string>
+    <string name="show_drawer_agents">サイドバーにスター付きエージェントを表示</string>
+    <string name="show_drawer_agents_desc">ドロワーとサイドバーのピン留めチャットの上にスター付きエージェントを表示します</string>
 </resources>

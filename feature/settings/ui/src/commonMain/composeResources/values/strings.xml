@@ -1234,4 +1234,6 @@
     <string name="import_error_read">Could not read the chosen file.</string>
     <string name="import_error_previews">This export holds shortened tool output, which would import incomplete. Export the chats again from the web.</string>
     <string name="server_certificates_with_client_cert">%1$s · Client certificate</string>
+    <string name="show_drawer_agents">Show starred agents in sidebar</string>
+    <string name="show_drawer_agents_desc">List your starred agents above pinned chats in the drawer and sidebar</string>
 </resources>

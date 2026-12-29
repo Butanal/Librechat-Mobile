@@ -641,4 +641,19 @@
     <string name="client_cert_error_keychain">Tidak dapat membaca sertifikat tersebut dari perangkat ini.</string>
     <string name="client_cert_error_none_chosen">Tidak ada sertifikat yang dipilih. Jika belum ada yang terpasang, tambahkan di setelan Android atau impor file.</string>
     <string name="client_cert_need_https_url">Masukkan alamat server https:// terlebih dahulu.</string>
+    <string name="agent_add_to_home_screen">Tambahkan ke layar beranda</string>
+    <string name="agent_home_screen_dialog_title">Tambahkan agen ke layar beranda</string>
+    <string name="agent_home_screen_name_label">Nama pintasan</string>
+    <string name="agent_home_screen_icon_label">Ikon</string>
+    <string name="agent_home_screen_icon_default">Ikon agen</string>
+    <string name="agent_home_screen_icon_custom">Emoji khusus</string>
+    <string name="agent_home_screen_emoji_label">Emoji</string>
+    <string name="agent_home_screen_confirm">Tambahkan</string>
+    <string name="agent_set_default">Jadikan agen default</string>
+    <string name="agent_clear_default">Hapus agen default</string>
+    <string name="agent_view_details">Lihat detail</string>
+    <string name="agent_start_new_chat">Mulai obrolan baru</string>
+    <string name="agent_browse_all">Jelajahi</string>
+    <string name="agent_all_chip">Semua</string>
+    <string name="agents_section_header">Agen</string>
 </resources>

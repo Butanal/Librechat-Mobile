@@ -651,4 +651,19 @@
     <string name="client_cert_error_keychain">Kan dit certificaat niet van het apparaat lezen.</string>
     <string name="client_cert_error_none_chosen">Er is geen certificaat gekozen. Als er geen is geïnstalleerd, voeg er dan een toe in de Android-instellingen of importeer een bestand.</string>
     <string name="client_cert_need_https_url">Voer eerst een https://-serveradres in.</string>
+    <string name="agent_add_to_home_screen">Toevoegen aan startscherm</string>
+    <string name="agent_home_screen_dialog_title">Agent toevoegen aan startscherm</string>
+    <string name="agent_home_screen_name_label">Naam snelkoppeling</string>
+    <string name="agent_home_screen_icon_label">Pictogram</string>
+    <string name="agent_home_screen_icon_default">Agentpictogram</string>
+    <string name="agent_home_screen_icon_custom">Aangepaste emoji</string>
+    <string name="agent_home_screen_emoji_label">Emoji</string>
+    <string name="agent_home_screen_confirm">Toevoegen</string>
+    <string name="agent_set_default">Instellen als standaardagent</string>
+    <string name="agent_clear_default">Standaardagent verwijderen</string>
+    <string name="agent_view_details">Details bekijken</string>
+    <string name="agent_start_new_chat">Nieuwe chat starten</string>
+    <string name="agent_browse_all">Bladeren</string>
+    <string name="agent_all_chip">Alle</string>
+    <string name="agents_section_header">Agents</string>
 </resources>

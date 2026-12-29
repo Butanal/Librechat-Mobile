@@ -14,6 +14,7 @@ import com.garfiec.librechat.core.common.network.ConnectivityObserver
 import com.garfiec.librechat.core.common.result.Result
 import com.garfiec.librechat.core.common.speech.sttEndsOnPause
 import com.garfiec.librechat.core.data.bookmarks.BookmarkPickerController
+import com.garfiec.librechat.core.data.datastore.AgentQuickAccessStore
 import com.garfiec.librechat.core.data.datastore.AppPreferences
 import com.garfiec.librechat.core.data.datastore.CodeWorkspacePreferenceStore
 import com.garfiec.librechat.core.data.datastore.ComposerToolPinsStore
@@ -282,6 +283,7 @@ class ChatViewModel(
     private val siteIconPromptSession: SiteIconPromptSession,
     private val preferenceStore: PreferenceStore,
     private val composerToolPinsStore: ComposerToolPinsStore,
+    private val agentQuickAccessStore: AgentQuickAccessStore? = null,
     /** Outlives this ViewModel: work that must finish after the chat is left (a waiting message delete). */
     applicationScope: CoroutineScope,
     private val replyWatchScheduler: ReplyWatchScheduler? = null,
@@ -417,6 +419,7 @@ class ChatViewModel(
         connectivityObserver = connectivityObserver,
         preferLastUsedModel = preferenceStore.observe(AppPreferences.PreferLastUsedModel),
         pinnedPreset = presetPromptDelegate.pinnedPreset,
+        defaultAgentId = agentQuickAccessStore?.defaultAgentId ?: kotlinx.coroutines.flow.flowOf(null),
         initialAgentId = initialAgentId,
         initialEndpoint = initialEndpoint,
         initialModel = initialModel,
@@ -1029,6 +1032,7 @@ class ChatViewModel(
             queueDelegate.requeueRefusedDrain(spec)
             queueDelegate.pause()
         },
+        quickAccessStore = agentQuickAccessStore,
     )
 
     private val draftItemsDelegate = DraftItemsDelegate(
@@ -1213,6 +1217,13 @@ class ChatViewModel(
         val handoffKey = chatHandoffKey(initialConversationId, initialChatProjectId)
         viewModelScope.launch {
             shareConsumer.sharesFor(handoffKey).collect { applyShare(it, draftRestore) }
+        }
+        agentQuickAccessStore?.let { store ->
+            viewModelScope.launch {
+                store.recentAgentIds.collect { recent ->
+                    _uiState.update { it.copy(favorites = it.favorites.copy(recentAgentIds = recent)) }
+                }
+            }
         }
 
         // Collect server-file picker results routed to this conversation's own channel

@@ -1210,4 +1210,6 @@
     <string name="code_environment_use_pairing_code">Stattdessen einen Kopplungscode verwenden</string>
     <string name="code_setup_only_plane">Dieser Computer wird unter %1$s hinzugefügt.</string>
     <string name="server_certificates_with_client_cert">%1$s · Client-Zertifikat</string>
+    <string name="show_drawer_agents">Markierte Agenten in der Seitenleiste anzeigen</string>
+    <string name="show_drawer_agents_desc">Listet Ihre markierten Agenten über angehefteten Chats in der Seitenleiste auf</string>
 </resources>

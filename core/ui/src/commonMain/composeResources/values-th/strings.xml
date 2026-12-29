@@ -641,4 +641,19 @@
     <string name="client_cert_error_keychain">ไม่สามารถอ่านใบรับรองนี้จากอุปกรณ์ได้</string>
     <string name="client_cert_error_none_chosen">ไม่ได้เลือกใบรับรอง หากยังไม่มีการติดตั้งไว้ ให้เพิ่มในการตั้งค่า Android หรือนำเข้าไฟล์</string>
     <string name="client_cert_need_https_url">ป้อนที่อยู่เซิร์ฟเวอร์ https:// ก่อน</string>
+    <string name="agent_add_to_home_screen">เพิ่มไปยังหน้าจอหลัก</string>
+    <string name="agent_home_screen_dialog_title">เพิ่มเอเจนต์ไปยังหน้าจอหลัก</string>
+    <string name="agent_home_screen_name_label">ชื่อทางลัด</string>
+    <string name="agent_home_screen_icon_label">ไอคอน</string>
+    <string name="agent_home_screen_icon_default">ไอคอนเอเจนต์</string>
+    <string name="agent_home_screen_icon_custom">อีโมจิที่กำหนดเอง</string>
+    <string name="agent_home_screen_emoji_label">อีโมจิ</string>
+    <string name="agent_home_screen_confirm">เพิ่ม</string>
+    <string name="agent_set_default">ตั้งเป็นเอเจนต์เริ่มต้น</string>
+    <string name="agent_clear_default">ล้างเอเจนต์เริ่มต้น</string>
+    <string name="agent_view_details">ดูรายละเอียด</string>
+    <string name="agent_start_new_chat">เริ่มแชทใหม่</string>
+    <string name="agent_browse_all">เรียกดู</string>
+    <string name="agent_all_chip">ทั้งหมด</string>
+    <string name="agents_section_header">เอเจนต์</string>
 </resources>

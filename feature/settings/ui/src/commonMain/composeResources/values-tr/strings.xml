@@ -1127,4 +1127,6 @@
     <string name="code_environment_use_pairing_code">Bunun yerine eşleştirme kodu kullan</string>
     <string name="code_setup_only_plane">Bu bilgisayar %1$s altına eklenecek.</string>
     <string name="server_certificates_with_client_cert">%1$s · İstemci sertifikası</string>
+    <string name="show_drawer_agents">Yıldızlı ajanları kenar çubuğunda göster</string>
+    <string name="show_drawer_agents_desc">Yıldızlı ajanlarınızı kenar çubuğundaki sabitlenmiş sohbetlerin üstünde listeler</string>
 </resources>

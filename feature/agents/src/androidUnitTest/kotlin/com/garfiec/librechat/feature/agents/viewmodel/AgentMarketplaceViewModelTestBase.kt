@@ -102,12 +102,17 @@ abstract class AgentMarketplaceViewModelTestBase {
 
     protected val userRepository = mockk<UserRepository>(relaxed = true)
 
-    protected fun createViewModel() = AgentMarketplaceViewModel(
+    protected fun createViewModel(
+        favoritesRepository: com.garfiec.librechat.core.data.repository.FavoritesRepository? = null,
+        preferenceStore: com.garfiec.librechat.core.data.datastore.PreferenceStore? = null,
+    ) = AgentMarketplaceViewModel(
         agentRepository = agentRepository,
         serverDataStore = serverDataStore,
         roleRepository = roleRepository,
         permissionGate = permissionGate,
         configRepository = configRepository,
         userRepository = userRepository,
+        favoritesRepository = favoritesRepository,
+        preferenceStore = preferenceStore,
     )
 }

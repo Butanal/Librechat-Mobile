@@ -1212,4 +1212,6 @@
     <string name="code_environment_use_pairing_code">Utiliser plutôt un code d'appairage</string>
     <string name="code_setup_only_plane">Cet ordinateur sera ajouté sous %1$s.</string>
     <string name="server_certificates_with_client_cert">%1$s · Certificat client</string>
+    <string name="show_drawer_agents">Afficher les agents favoris dans la barre latérale</string>
+    <string name="show_drawer_agents_desc">Liste vos agents favoris au-dessus des discussions épinglées dans la barre latérale</string>
 </resources>

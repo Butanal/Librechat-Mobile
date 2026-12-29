@@ -641,4 +641,19 @@
     <string name="client_cert_error_keychain">無法從此裝置讀取該憑證。</string>
     <string name="client_cert_error_none_chosen">未選擇憑證。如果尚未安裝任何憑證，請在 Android 設定中新增，或匯入檔案。</string>
     <string name="client_cert_need_https_url">請先輸入 https:// 伺服器位址。</string>
+    <string name="agent_add_to_home_screen">新增至主畫面</string>
+    <string name="agent_home_screen_dialog_title">將代理新增至主畫面</string>
+    <string name="agent_home_screen_name_label">捷徑名稱</string>
+    <string name="agent_home_screen_icon_label">圖示</string>
+    <string name="agent_home_screen_icon_default">代理圖示</string>
+    <string name="agent_home_screen_icon_custom">自訂表情符號</string>
+    <string name="agent_home_screen_emoji_label">表情符號</string>
+    <string name="agent_home_screen_confirm">新增</string>
+    <string name="agent_set_default">設為預設代理</string>
+    <string name="agent_clear_default">取消預設代理</string>
+    <string name="agent_view_details">檢視詳細資訊</string>
+    <string name="agent_start_new_chat">開始新對話</string>
+    <string name="agent_browse_all">瀏覽</string>
+    <string name="agent_all_chip">全部</string>
+    <string name="agents_section_header">代理</string>
 </resources>

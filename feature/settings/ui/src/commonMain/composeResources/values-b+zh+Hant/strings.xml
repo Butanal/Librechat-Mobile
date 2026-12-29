@@ -1110,4 +1110,6 @@
     <string name="code_environment_use_pairing_code">改用配對碼</string>
     <string name="code_setup_only_plane">這台電腦將新增到 %1$s。</string>
     <string name="server_certificates_with_client_cert">%1$s · 用戶端憑證</string>
+    <string name="show_drawer_agents">在側邊欄顯示已加星號的代理</string>
+    <string name="show_drawer_agents_desc">在側邊欄的置頂對話上方列出您已加星號的代理</string>
 </resources>

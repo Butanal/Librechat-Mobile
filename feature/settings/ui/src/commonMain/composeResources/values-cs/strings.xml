@@ -1161,4 +1161,6 @@
     <string name="code_environment_use_pairing_code">Použít místo toho párovací kód</string>
     <string name="code_setup_only_plane">Tento počítač bude přidán do: %1$s.</string>
     <string name="server_certificates_with_client_cert">%1$s · Klientský certifikát</string>
+    <string name="show_drawer_agents">Zobrazit agenty s hvězdičkou v postranním panelu</string>
+    <string name="show_drawer_agents_desc">Zobrazí oblíbené agenty nad připnutými chaty v postranním panelu</string>
 </resources>

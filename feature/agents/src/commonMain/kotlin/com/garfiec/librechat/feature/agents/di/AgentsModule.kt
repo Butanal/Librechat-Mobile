@@ -41,6 +41,7 @@ val agentsModule = module {
             configRepository = get(),
             userRepository = get(),
             initialAgentId = params.getOrNull(),
+            quickAccessStore = get(),
         )
     }
     viewModel { params ->

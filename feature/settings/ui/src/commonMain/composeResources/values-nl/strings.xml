@@ -1127,4 +1127,6 @@
     <string name="code_environment_use_pairing_code">Gebruik in plaats daarvan een koppelcode</string>
     <string name="code_setup_only_plane">Deze computer wordt toegevoegd onder %1$s.</string>
     <string name="server_certificates_with_client_cert">%1$s · Clientcertificaat</string>
+    <string name="show_drawer_agents">Favoriete agents in zijbalk tonen</string>
+    <string name="show_drawer_agents_desc">Toont je favoriete agents boven vastgezette chats in de zijbalk</string>
 </resources>

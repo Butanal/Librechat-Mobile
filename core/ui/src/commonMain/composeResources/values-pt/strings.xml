@@ -668,4 +668,19 @@
     <string name="client_cert_error_keychain">Não foi possível ler esse certificado deste dispositivo.</string>
     <string name="client_cert_error_none_chosen">Nenhum certificado foi escolhido. Se não houver nenhum instalado, adicione um nas configurações do Android ou importe um arquivo.</string>
     <string name="client_cert_need_https_url">Digite primeiro um endereço de servidor https://.</string>
+    <string name="agent_add_to_home_screen">Adicionar à tela inicial</string>
+    <string name="agent_home_screen_dialog_title">Adicionar agente à tela inicial</string>
+    <string name="agent_home_screen_name_label">Nome do atalho</string>
+    <string name="agent_home_screen_icon_label">Ícone</string>
+    <string name="agent_home_screen_icon_default">Ícone do agente</string>
+    <string name="agent_home_screen_icon_custom">Emoji personalizado</string>
+    <string name="agent_home_screen_emoji_label">Emoji</string>
+    <string name="agent_home_screen_confirm">Adicionar</string>
+    <string name="agent_set_default">Definir como agente padrão</string>
+    <string name="agent_clear_default">Remover agente padrão</string>
+    <string name="agent_view_details">Ver detalhes</string>
+    <string name="agent_start_new_chat">Iniciar novo chat</string>
+    <string name="agent_browse_all">Explorar</string>
+    <string name="agent_all_chip">Todos</string>
+    <string name="agents_section_header">Agentes</string>
 </resources>
