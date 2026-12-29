@@ -158,7 +158,7 @@ fun ChatFloatingTopBarContent(
     var showTraceViewer by remember { mutableStateOf(false) }
     var showHandoff by remember { mutableStateOf(false) }
     var showOutline by remember { mutableStateOf(false) }
-    val threadScroll = LocalThreadScroll.current
+    val threadScroll = LocalThreadScrollHandle.current
     // Exactly one of the bar chip and the ⋮ item exists at a time; the rail keeps it in ⋮.
     val showPullRequestChip = !railMode && widePane && uiState.pullRequest.pullRequest != null
     val conversationId = uiState.conversationId
